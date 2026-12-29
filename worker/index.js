@@ -338,7 +338,9 @@ export default {
 		const url = new URL(request.url);
 		const isHttps = url.protocol === "https:";
 		const configuredPassword =
-			typeof env.SITE_PASSWORD === "string" ? env.SITE_PASSWORD : "";
+			(typeof env.SITE_PASSWORD === "string" && env.SITE_PASSWORD) ||
+			(typeof env.Password === "string" && env.Password) ||
+			"";
 
 		if (url.pathname === "/__auth/logout") {
 			return new Response(null, {
