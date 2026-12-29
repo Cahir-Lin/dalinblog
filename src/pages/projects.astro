@@ -1,0 +1,68 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION, PROJECTS } from '../consts';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={`项目 · ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="page-head">
+				<h1 class="page-title">小项目</h1>
+				<p class="page-desc">平时折腾和部署的一些小工具与网站。</p>
+			</section>
+
+			<div class="project-grid">
+				{
+					PROJECTS.map((project) => (
+						<a
+							href={project.href}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="project-card"
+						>
+							<div class="project-card-top">
+								<span class="project-name">{project.name}</span>
+								<span class="project-arrow" aria-hidden="true">↗</span>
+							</div>
+							<p class="project-desc">{project.description}</p>
+							<div class="project-meta">
+								<span class="post-tag">{project.tag}</span>
+							</div>
+						</a>
+					))
+				}
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.page-head {
+		padding-bottom: 2rem;
+	}
+
+	.page-title {
+		font-size: clamp(1.85rem, 4.5vw, 2.35rem);
+		font-weight: 700;
+		letter-spacing: -0.025em;
+		margin-bottom: 0.5rem;
+	}
+
+	.page-desc {
+		margin: 0;
+		font-size: 0.95rem;
+		color: var(--text-muted);
+	}
+
+	.project-meta {
+		margin-top: 0.65rem;
+	}
+</style>
